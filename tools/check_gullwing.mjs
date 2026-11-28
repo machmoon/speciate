@@ -13,7 +13,18 @@ import { weakModel } from "../demo/gullwing.mjs";
 
 const [pageUrl, helpers, outDir, portArg] = process.argv.slice(2);
 const routerPort = Number(portArg) || 8474;
-const { ChromeLauncher } = await import(pathToFileURL(path.join(helpers, "chrome_launcher.mjs")).href);
+const { ChromeLauncher: LocalOnly } = await import(pathToFileURL(path.join(helpers, "chrome_launcher.mjs")).href);
+// ALLOW_HOST lets Chrome reach one hosted site (and loopback); every other host resolves to nothing.
+const allow = process.env.ALLOW_HOST;
+class ChromeLauncher extends LocalOnly {
+  flags() {
+    const f = super.flags();
+    if (!allow) return f;
+    return f.filter((x) => !x.startsWith("--proxy-server")).map((x) => (x.startsWith("--host-resolver-rules")
+      ? `--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE ${allow}, EXCLUDE 127.0.0.1, EXCLUDE localhost, EXCLUDE ::1`
+      : x));
+  }
+}
 const { CdpClient } = await import(pathToFileURL(path.join(helpers, "cdp_client.mjs")).href);
 const { PageScripts } = await import(pathToFileURL(path.join(helpers, "page_scripts.mjs")).href);
 const KEY = "sk-scripted-local-only";

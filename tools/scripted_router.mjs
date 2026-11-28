@@ -37,6 +37,8 @@ export class ScriptedRouter {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Headers": "authorization, content-type",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      // Lets a page on a public https origin (the hosted site) call this loopback router.
+      "Access-Control-Allow-Private-Network": "true",
       "Cache-Control": "no-store",
       "Content-Type": type,
     });

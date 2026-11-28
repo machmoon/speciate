@@ -2,6 +2,9 @@
 
 **Evolve agent networks for the model they really run on.**
 
+Live: **https://machmoon.github.io/speciate/** (the lab and its assistant) · demo partner site: **https://machmoon.github.io/speciate/demo/gullwing_site/**
+Network URLs for other agent sites: `https://machmoon.github.io/speciate/speciate_lab` and `https://machmoon.github.io/speciate/demo/gullwing_site/gullwing_desk`.
+
 On the open agentic web, a site's agent network is run by *strangers' models*. The spec makes `llm_config` only a hint (the caller's router wins, §2.1), and a peer network runs on the caller's model (§3.2). Model compatibility is listed as an open problem (§3.2, §7). A network tuned on a big model gets run on someone's small flash model, and it breaks without anyone noticing: it makes up prices, books with guessed ids, or never declines what the site can't do.
 
 Speciate measures that, then fixes it with evolution:

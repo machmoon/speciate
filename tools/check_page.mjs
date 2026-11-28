@@ -7,7 +7,19 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const [pageUrl, helpers, outDir] = process.argv.slice(2);
-const { ChromeLauncher } = await import(pathToFileURL(path.join(helpers, "chrome_launcher.mjs")).href);
+const { ChromeLauncher: LocalOnly } = await import(pathToFileURL(path.join(helpers, "chrome_launcher.mjs")).href);
+// ALLOW_HOST=machmoon.github.io checks the hosted site: Chrome may reach that one host (and
+// loopback, for the scripted router); every other host still resolves to nothing.
+const allow = process.env.ALLOW_HOST;
+class ChromeLauncher extends LocalOnly {
+  flags() {
+    const f = super.flags();
+    if (!allow) return f;
+    return f.filter((x) => !x.startsWith("--proxy-server")).map((x) => (x.startsWith("--host-resolver-rules")
+      ? `--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE ${allow}, EXCLUDE 127.0.0.1, EXCLUDE localhost, EXCLUDE ::1`
+      : x));
+  }
+}
 const { CdpClient } = await import(pathToFileURL(path.join(helpers, "cdp_client.mjs")).href);
 mkdirSync(path.join(outDir, "profile"), { recursive: true });
 
