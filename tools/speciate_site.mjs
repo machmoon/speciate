@@ -57,13 +57,43 @@ try {
 const problems = validateSuite(suite);
 if (problems.length) throw new Error(`Suite problems: ${problems.join("; ")}`);
 
-const chat = scripted ? g.weakModel : (body) => fetch(`${router}/chat/completions`, {
+// The harness swaps globalThis.fetch during a run (it serves the in-memory site), so model
+// calls must use the fetch captured here, before any run.
+const realFetch = globalThis.fetch.bind(globalThis);
+// --min-interval <ms> spaces model calls for free tiers that allow one reply per N seconds;
+// a rate-limit reply (402/429) is retried after the wait it names, up to --retries times.
+const minInterval = Number(opt("min-interval", 0));
+const retries = Number(opt("retries", 6));
+let lastCall = 0;
+let queue = Promise.resolve();
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+const modelFetch = (url, init) => {
+  const run = async () => {
+    for (let attempt = 0; ; attempt++) {
+      const wait = lastCall + minInterval - Date.now();
+      if (wait > 0) await pause(wait);
+      lastCall = Date.now();
+      const res = await realFetch(url, init);
+      if ((res.status === 402 || res.status === 429) && attempt < retries) {
+        const text = await res.text();
+        const after = Number((text.match(/[Rr]etry after (\d+)s/) || [])[1] || res.headers.get("retry-after") || 30);
+        await pause((after + 2) * 1000);
+        continue;
+      }
+      return res;
+    }
+  };
+  const p = queue.then(run, run);
+  queue = p.catch(() => {});
+  return p;
+};
+const chat = scripted ? g.weakModel : (body) => modelFetch(`${router}/chat/completions`, {
   method: "POST",
   headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
   body: JSON.stringify(body),
 });
 const mutatorModel = opt("mutator-model", model);
-const complete = scripted ? g.scriptedMutatorComplete : openaiComplete({ baseUrl: router, key, model: mutatorModel });
+const complete = scripted ? g.scriptedMutatorComplete : openaiComplete({ baseUrl: router, key, model: mutatorModel, fetchImpl: modelFetch });
 const mutLog = [];
 const started = Date.now();
 const result = await evolve({
