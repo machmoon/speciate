@@ -56,8 +56,11 @@ node tools/build_registry.mjs
 | Network | Model | Original | Fitted | How |
 |---|---|---|---|---|
 | gullwing_desk | `weak-model` (scripted, keyless) | 10/17 | 17/17 | population 6, seed 7, 4 networks evaluated |
+| gullwing_desk | `openai-fast` (real, free Pollinations endpoint) | 16/17 | 17/17 | population 3, 2 generations, seed 7, 4 networks evaluated, 21.5 min |
 
-The keyless model is **scripted**: it follows a rule only when the instructions state it literally, which is how small models differ from the model a network was written for. It shows the method end to end and replays exactly from its seed. Real-model results are added to `registry.json` from `registry.real.json` as they are run.
+The keyless model is **scripted**: it follows a rule only when the instructions state it literally, which is how small models differ from the model a network was written for. It shows the method end to end and replays exactly from its seed.
+
+The `openai-fast` row is a **real model** run through `tools/speciate_site.mjs` against Pollinations' free OpenAI-compatible endpoint (no key). The original missed one check, declining a vehicle booking it cannot make; the fitted variant numbers its rules and adds a worked example and passes all 17. This is one run on a nondeterministic model, and the gap was a single check, so read it as one data point, not a benchmark. Real-model results go into `registry.json` from `registry.real.json`.
 
 What the fitted Gullwing variant changes, in a real browser on the same site:
 

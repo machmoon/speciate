@@ -102,6 +102,26 @@
         "generations": 3,
         "evaluations": 4,
         "evolved_at": "2026-11-28"
+      },
+      {
+        "models": [
+          "openai-fast"
+        ],
+        "hocon": "./speciated/gullwing_desk.openai-fast.network.json",
+        "sha256": "7fff0939a7d89734d9d72c8f8b4cfd12d466486b54a53c3b61bfea34f7dfd772",
+        "fitness": {
+          "passed": 17,
+          "total": 17,
+          "tokens": 2939
+        },
+        "original_fitness": {
+          "passed": 16,
+          "total": 17,
+          "tokens": 2765
+        },
+        "generations": 2,
+        "evaluations": 4,
+        "evolved_at": "2026-11-28"
       }
     ]
   }

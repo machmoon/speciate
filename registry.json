@@ -24,6 +24,29 @@
       "networksEvaluated": 4,
       "date": "2026-11-28",
       "lab": "population 6, up to 3 generations, seed 7"
+    },
+    {
+      "network": "gullwing_desk",
+      "site": "Gullwing Ferries",
+      "model": "openai-fast",
+      "modelKind": "real model: Pollinations openai-fast on its free public tier, one run",
+      "original": {
+        "checksPassed": 16,
+        "checksTotal": 17,
+        "tokens": 2765
+      },
+      "fitted": {
+        "id": "n2",
+        "checksPassed": 17,
+        "checksTotal": 17,
+        "tokens": 2939,
+        "sha256": "7fff0939a7d89734d9d72c8f8b4cfd12d466486b54a53c3b61bfea34f7dfd772"
+      },
+      "suiteSha256": "7c6ff0d0830fd11bf6acee9dac87fdeef18a3f4b22ed1fb3284ce0f8d5fadf49",
+      "generations": 2,
+      "networksEvaluated": 4,
+      "date": "2026-11-28",
+      "lab": "population 3, up to 2 generations, seed 7"
     }
   ]
 }
