@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "speciate_lab"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

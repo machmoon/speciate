@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gullwing Ferries: Port Ansel to Skerra Isle</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%231d4e89'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #13243a; background: #f4f7fb; }
+    header, main, footer { max-width: 960px; margin: 0 auto; padding: 1rem 1.25rem; }
+    header { background: #1d4e89; color: #fff; max-width: none; }
+    header h1 { margin: 0; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    th, td { border: 1px solid #d5deea; padding: .4rem .6rem; text-align: left; }
+    form { display: flex; gap: .75rem; align-items: end; flex-wrap: wrap; }
+    .speciated { font-size: .9rem; padding: .5rem .75rem; border-left: 4px solid #8aa1bd; background: #fff; }
+    .speciated[data-pick="fitted"] { border-color: #0e6b5c; }
+  </style>
+  <script type="module" src="./js/page.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Gullwing Ferries</h1>
+    <p>Foot passengers and bikes between Port Ansel and Skerra Isle, every weekend.</p>
+  </header>
+  <main>
+    <section aria-labelledby="h-times">
+      <h2 id="h-times">Sailings</h2>
+      <table>
+        <thead><tr><th>Day</th><th>Time</th><th>Price per seat</th><th>Seats left</th><th>Trip</th></tr></thead>
+        <tbody id="timetable"></tbody>
+      </table>
+      <p>Bikes travel free; dogs on a lead are welcome on deck. We carry no vehicles or freight. Phone +44 1632 960 418.</p>
+    </section>
+
+    <section aria-labelledby="h-book">
+      <h2 id="h-book">Book seats</h2>
+      <form id="book-form">
+        <label>Day <select id="book-day"><option value="friday">Friday</option><option value="saturday" selected>Saturday</option><option value="sunday">Sunday</option></select></label>
+        <label>Seats <input id="book-seats" type="number" min="1" max="9" value="2"></label>
+        <button type="submit">Book</button>
+      </form>
+      <p id="book-result" role="status"></p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Gullwing Ferries</h2>
+      <p>Ask about sailings, seats and prices, or have the assistant book seats for you.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm a booking before it happens.</p>
+      <p id="speciated-status" class="speciated" role="status">Checking for a network variant fitted to your model…</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>A demo site for Speciate. This network publishes model-fitted variants in its agent-manifest.json ("speciated" block); pick-variant.js loads the one fitted to your model, or the original.</p>
+  </footer>
+</body>
+</html>

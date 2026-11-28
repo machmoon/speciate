@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "speciate_lab",
+      "front_man": "speciate_guide",
+      "aliases": [
+        "speciate_lab",
+        "speciate_guide"
+      ],
+      "url": "speciate_lab"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "updated": "2026-11-28",
+  "entries": [
+    {
+      "network": "gullwing_desk",
+      "site": "Gullwing Ferries (Speciate's bundled demo site)",
+      "model": "weak-model",
+      "modelKind": "scripted demo model: deterministic, keyless, shows the method",
+      "original": {
+        "checksPassed": 10,
+        "checksTotal": 17,
+        "tokens": 543
+      },
+      "fitted": {
+        "id": "n12",
+        "checksPassed": 17,
+        "checksTotal": 17,
+        "tokens": 1482,
+        "sha256": "e47bd3aae37a9684afe502b14f5c7535921842c63b486667e107a9d4802be980"
+      },
+      "suiteSha256": "7c6ff0d0830fd11bf6acee9dac87fdeef18a3f4b22ed1fb3284ce0f8d5fadf49",
+      "generations": 3,
+      "networksEvaluated": 4,
+      "date": "2026-11-28",
+      "lab": "population 6, up to 3 generations, seed 7"
+    }
+  ]
+}

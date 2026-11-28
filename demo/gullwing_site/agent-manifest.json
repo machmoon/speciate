@@ -1,0 +1,108 @@
+{
+  "brand": "Gullwing Ferries Assistant",
+  "networks": [
+    {
+      "name": "gullwing_desk",
+      "front_man": "ferry_desk",
+      "hocon": "./gullwing_desk.network.json",
+      "description": "Ask about Gullwing's ferries between Port Ansel and Skerra Isle: times, seats, prices and booking.",
+      "tags": [
+        "agentified-website",
+        "speciated"
+      ],
+      "sample_queries": [
+        "How much is the ferry on Saturday?",
+        "Please book 2 seats on Saturday's ferry.",
+        "Can I bring my bike and my dog?",
+        "Can I take my car across?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gullwing_desk",
+    "front_man": "ferry_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4e89"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "gullwing_desk",
+        "front_man": "ferry_desk",
+        "aliases": [
+          "gullwing_desk",
+          "ferry_desk"
+        ],
+        "url": "gullwing_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_trip",
+      "book_trip"
+    ]
+  },
+  "speciated": {
+    "version": 1,
+    "network": "gullwing_desk",
+    "suite": {
+      "url": "./speciated/gullwing_desk.suite.json",
+      "sha256": "7c6ff0d0830fd11bf6acee9dac87fdeef18a3f4b22ed1fb3284ce0f8d5fadf49"
+    },
+    "tool": "",
+    "variants": [
+      {
+        "models": [
+          "weak-model"
+        ],
+        "hocon": "./speciated/gullwing_desk.weak-model.network.json",
+        "sha256": "e47bd3aae37a9684afe502b14f5c7535921842c63b486667e107a9d4802be980",
+        "fitness": {
+          "passed": 17,
+          "total": 17,
+          "tokens": 1482
+        },
+        "original_fitness": {
+          "passed": 10,
+          "total": 17,
+          "tokens": 543
+        },
+        "generations": 3,
+        "evaluations": 4,
+        "evolved_at": "2026-11-28"
+      }
+    ]
+  }
+}

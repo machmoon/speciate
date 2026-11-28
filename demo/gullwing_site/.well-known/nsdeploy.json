@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "gullwing_desk",
+      "front_man": "ferry_desk",
+      "aliases": [
+        "gullwing_desk",
+        "ferry_desk"
+      ],
+      "url": "gullwing_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

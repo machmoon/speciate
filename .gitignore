@@ -1,0 +1,7 @@
+.otari-key
+.openrouter-key
+*.key
+node_modules/
+video/takes/
+video/*.mp4
+video/narration.*

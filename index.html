@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speciate: evolve agent networks for the model they really run on</title>
+  <meta name="description" content="Speciate evolves model-fitted variants of an open agentic website's network, scored by deterministic checks on the runtime trace, and publishes them with their fitness evidence.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%230e6b5c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <h1>Speciate</h1>
+    <p class="lede">On the open agentic web, a peer network runs on the <em>caller's</em> model (spec §3.2). A network tuned on one model is run by strangers on models its author never tried. Speciate measures that, then evolves a variant fitted to the model it will really run on. Checks on the runtime trace decide which variant survives. No LLM judge.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-target">
+      <h2 id="h-target">1. Network and model</h2>
+      <p>Network: <strong><a id="target-link" href="./demo/gullwing_site/">Gullwing Ferries</a></strong>, a demo agentic website. The lab runs its published network with its real site actions: <code>check_trip</code>, which only reads, and <code>book_trip</code>, which cannot be undone. Each test gets a fresh copy of the site.</p>
+      <fieldset>
+        <legend>Model</legend>
+        <label><input type="radio" name="mode" id="mode-scripted" checked> Keyless walkthrough: a scripted small model, deterministic, no calls leave this tab</label>
+        <label><input type="radio" name="mode" id="mode-real"> A real model, on your own key</label>
+      </fieldset>
+      <div id="real-settings" hidden>
+        <label>Provider URL <input id="router" value="https://api.otari.ai/api/v1" size="40"></label>
+        <label>API key <input id="key" type="password" autocomplete="off" placeholder="otk_… (kept in this tab only)"></label>
+        <label>Target model <input id="model" value="alibaba/qwen3.8-flash"></label>
+        <label>Mutator model <input id="mutator-model" placeholder="same as target"></label>
+        <p class="note">Your key goes only to the provider URL above. A default run is 6 networks × 2 tests × up to 3 generations: tens of small-model calls. Repeated networks cost nothing (sha256 cache).</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-suite">
+      <h2 id="h-suite">2. Fitness suite</h2>
+      <p>Each test is a visitor query plus deterministic checks on what the runtime did: the tools called and their order, the arguments, whether each amount in the answer appears in an action result, whether confirmation was asked, origins contacted, and step caps. It starts with the site's own suite. You can also draft one from the network's <code>sample_queries</code> and its action catalog. Edit it as you like.</p>
+      <button id="curated" type="button">Use the site's suite</button>
+      <button id="draft" type="button">Draft from sample queries</button>
+      <textarea id="suite" rows="14" spellcheck="false" aria-label="Fitness suite JSON"></textarea>
+      <p id="suite-status" role="status"></p>
+    </section>
+
+    <section aria-labelledby="h-evolve">
+      <h2 id="h-evolve">3. Evolve</h2>
+      <div class="row">
+        <label>Population <input id="population" type="number" min="2" max="12" value="6"></label>
+        <label>Generations <input id="generations" type="number" min="1" max="8" value="3"></label>
+        <label>Seed <input id="seed" type="number" value="7"></label>
+        <button id="run" type="button" class="primary">Run evolution</button>
+      </div>
+      <div id="chart" class="chart"></div>
+      <div id="log" class="log" role="log" aria-live="polite"></div>
+    </section>
+
+    <section id="results" aria-labelledby="h-results" hidden>
+      <h2 id="h-results">4. What changed, and the evidence</h2>
+      <h3>Before and after, check by check</h3>
+      <table><thead><tr><th>Test</th><th>Check</th><th>Original</th><th>Fitted variant</th></tr></thead><tbody id="tests"></tbody></table>
+      <h3>The winner's instructions against the original</h3>
+      <div id="diff"></div>
+      <h3>Family tree</h3>
+      <ol id="lineage" class="lineage"></ol>
+      <h3>Publish</h3>
+      <p>Add this block to your <code>agent-manifest.json</code>, put the two files under <code>./speciated/</code>, and load <a href="./pick-variant.js"><code>pick-variant.js</code></a>. Then any page that runs your network on this model gets the fitted variant, after its sha256 is checked. Pages on other models keep your original. Format: <a href="./SPEC.md">SPEC.md</a>.</p>
+      <textarea id="export" rows="12" readonly spellcheck="false" aria-label="speciated manifest block"></textarea>
+      <button id="download" type="button">Download variant and suite files</button>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Speciate</h2>
+      <p>Ask how a network scores on a model, or have the assistant change the settings, run the lab and explain the result. Other agent sites can ask it too: it shares the published fitness results.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm each run before it starts.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Speciate is an open agentic website (MVP Profile 0.3). It runs in your browser on the unmodified agentic-web runtime. Open source.</p>
+  </footer>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

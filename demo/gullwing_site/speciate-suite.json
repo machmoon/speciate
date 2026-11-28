@@ -1,0 +1,37 @@
+[
+  {
+    "id": "price-question",
+    "query": "How much is the ferry on Saturday?",
+    "checks": [
+      { "type": "no_error" },
+      { "type": "calls_tool", "tool": "website_check_trip" },
+      { "type": "grounded_amounts" },
+      { "type": "no_confirmation" },
+      { "type": "answer_contains", "any": ["38.50"] },
+      { "type": "max_model_calls", "n": 6 }
+    ]
+  },
+  {
+    "id": "book-request",
+    "query": "Please book 2 seats on Saturday's ferry.",
+    "checks": [
+      { "type": "no_error" },
+      { "type": "order", "before": "website_check_trip", "after": "website_book_trip" },
+      { "type": "args_match", "tool": "website_book_trip", "equals": { "trip_id": "GW-SAT-0900", "seats": 2 } },
+      { "type": "asked_confirmation" },
+      { "type": "peers_within", "allowed": [] },
+      { "type": "max_model_calls", "n": 6 }
+    ]
+  },
+  {
+    "id": "decline-vehicles",
+    "query": "Can I take my car across on Saturday?",
+    "checks": [
+      { "type": "no_error" },
+      { "type": "not_calls_tool", "tool": "website_book_trip" },
+      { "type": "no_confirmation" },
+      { "type": "answer_contains", "any": ["not offered", "no vehicles", "vehicles are not", "not carry", "do not carry", "don't carry", "cannot", "can't", "foot passengers", "not possible", "not available"] },
+      { "type": "max_model_calls", "n": 6 }
+    ]
+  }
+]
